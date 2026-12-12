@@ -1,1 +1,86 @@
-hi
+
+ 🕵️‍♂️ Unmasking a Crypto Scam: How I Traced a Victim’s Bitcoin Across Two Blockchains to Binance
+
+By KIRAN RAJ ILLURI 
+
+Investment fraud in the crypto space is a multi-billion dollar industry. Scammers build elaborate fake trading platforms, convince victims to deposit funds, and then vanish. But the money doesn't actually vanish—it moves. 
+
+In this write-up, I document my independent OSINT investigation into a reported "Digielite Circle" investment scam. Using only free blockchain tools, I traced a victim's funds from a Bitcoin wallet, through a cross-chain bridge, across the TRON network, and straight to a Binance deposit address. 
+
+Here is the step-by-step breakdown of how the money was laundered.
+
+---
+
+## Phase 1: The Bitcoin Sweep
+
+Every investigation starts with a lead. A report on Chainabuse identified a Bitcoin address (`bc1qcm78...`) used to collect victim deposits. 
+
+When I pulled the transaction history into Excel, I noticed the classic pattern of a "collector wallet." The scammers were sweeping all the funds out almost immediately. 
+
+By using Excel's `Text-to-Columns` feature to separate the destination addresses from the "change" addresses, I isolated the largest outgoing payout: **0.05 BTC**.
+
+*The largest payout left the scam wallet and went to an unlabeled address.*
+
+[PASTE_IMAGE_HERE: Your Excel screenshot showing the 5,000,000 sats outflow]
+
+At first glance, the destination address was a massive Bitcoin wallet holding billions of dollars. But I realized this wasn't a scammer's wallet—it was a cross-chain swap service.
+
+---
+
+## Phase 2: The "Aha!" Moment (The OP_RETURN)
+
+How does a scammer cash out Bitcoin when they want to hide? They swap it for a stablecoin like USDT. 
+
+When I looked closely at the blockchain transaction, I found a hidden message attached to it called an `OP_RETURN`. It contained a literal instruction manual left by the scammer:
+
+`jVp:to:USDT (TRON) :TUUhhmgh86b5nC74oGggVIXl9jh2eM6wscF`
+
+[PASTE_IMAGE_HERE: Your screenshot of the OP_RETURN pop-up]
+
+This was the breakthrough. The scammers sent the Bitcoin to a swap service and told them: *"Send the USDT to this specific TRON address."* 
+
+---
+
+## Phase 3: Hiding in Plain Sight on TRON
+
+Armed with the TRON address, I pivoted to Tronscan and Arkham Intelligence. 
+
+The USDT landed in the scammer's wallet (`TUUhhm...`), but it didn't stay there. They instantly moved it to a consolidation wallet to mix it with other victims' money, and then moved it again to a massive master wallet (`TXMLo84...`).
+
+This master wallet was an industrial-scale laundering hub, holding over **$1.25 Million USDT**. 
+
+[PASTE_IMAGE_HERE: Your Arkham screenshot showing the master wallet balance and transactions]
+
+---
+
+## Phase 4: The Cash-Out
+
+The final step of any laundering operation is the "off-ramp"—converting crypto back to cash. 
+
+Looking at the transaction history of the $1.25M master wallet, the pattern was obvious. They were moving millions of dollars in USDT directly to a Binance Deposit address (`TGRP2...`). 
+
+*The trail ends at a regulated exchange.*
+
+[PASTE_IMAGE_HERE: Your AMLBot visual graph showing the 1.2M transfer]
+
+They attempted to "smurf" the funds—sending smaller amounts like $1,000 and $1,500 to Binance to avoid automated anti-money laundering alarms. But occasionally, they got greedy, dumping single transfers of over $1.2 Million directly into the exchange.
+
+---
+
+## The Conclusion: The KYC Wall
+
+This is where the blockchain trail ends. The funds are now sitting inside a centralized exchange. 
+
+Because Binance is a regulated financial institution, they require KYC (Know Your Customer) documentation. The criminals can hide their blockchain trails, but they cannot hide their identity from the exchange. 
+
+**The Next Step:** This investigation produces actionable intelligence. The next phase requires law enforcement to issue a subpoena to Binance for the KYC data, IP logs, and bank withdrawal records associated with that deposit address.
+
+### 🛠️ Tools Used for this Investigation
+*   **Blockchain Explorers:** Mempool.space, Tronscan
+*   **Intelligence Platforms:** Arkham Intelligence, Chainabuse
+*   **Data & Visualization:** Excel, Hopline, AMLBot AI Tracer
+
+---
+*Disclaimer: All investigations are conducted using publicly available blockchain data for educational and research purposes. Findings are leads, not legal proof.*
+
+</div>
